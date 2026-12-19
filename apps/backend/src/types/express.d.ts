@@ -21,6 +21,7 @@ declare global {
       requestId: string;
       auth?: AuthenticatedContext;
       validated?: ValidatedRequestData;
+      rawBody?: Buffer;
     }
   }
 }

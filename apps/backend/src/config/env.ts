@@ -66,6 +66,8 @@ export const envSchema = z
     AUTH_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(20),
 
     ALLOW_MOCK_PAYMENTS: booleanStringSchema.default(false),
+    RAZORPAY_WEBHOOK_SECRET: z.string().trim().min(1).optional(),
+    MOCK_WEBHOOK_SECRET: z.string().trim().min(1).optional(),
     AI_SERVICE_ENABLED: booleanStringSchema.default(false),
   })
   .superRefine((env, ctx) => {

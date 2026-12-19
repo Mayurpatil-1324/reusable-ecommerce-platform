@@ -62,3 +62,14 @@ Moving from separate per-client databases to a shared multi-tenant cluster is **
 | `StockReservation` | `stock_reservations` | `{ sku: 1, status: 1, expiresAt: 1 }`, `{ orderId: 1, status: 1 }` | Supports safe expiry sweeps without permanent stock lock |
 
 *(Multi-document transactions spanning orders, payments, reservations, and movement logs require a MongoDB replica set in staging/production and Phase 5 checkout testing.)*
+
+## 8. Phase 5 Implemented Models & Indexes
+
+| Model | Collection | Key Indexes | Notes |
+| --- | --- | --- | --- |
+| `Cart` | `carts` | `userId` (unique) | Per-customer shopping cart with coupon code ref |
+| `Wishlist` | `wishlists` | `userId` (unique) | Feature-gated (`wishlist`) customer saved items |
+| `Coupon` | `coupons` | `code` (unique, uppercase), `active` | Usage limits checked atomically via `$expr` |
+| `Order` | `orders` | `orderNumber` (unique), `idempotencyKey` (unique), `{ userId: 1, createdAt: -1 }`, `{ status: 1, createdAt: -1 }` | Immutable `items`, `pricing`, and `shippingAddress` snapshots |
+| `Payment` | `payments` | `idempotencyKey` (unique), `orderId`, `{ provider: 1, providerOrderId: 1 }` (sparse) | `processedEventIds` array guarantees webhook idempotency; `isMock` marks test payments |
+| `Shipment` | `shipments` | `orderId` | Provider-independent tracking record (`isMock` marks mock shipments) |

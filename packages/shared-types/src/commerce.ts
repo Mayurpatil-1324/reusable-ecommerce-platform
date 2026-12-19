@@ -188,3 +188,48 @@ export interface CheckoutDraft {
   notes?: string;
   idempotencyKey: string;
 }
+
+export interface PaymentRecord {
+  id: EntityId;
+  orderId: EntityId;
+  orderNumber: string;
+  provider: PaymentProviderKey;
+  providerOrderId?: string;
+  providerPaymentId?: string;
+  status: PaymentStatus;
+  amount: Money;
+  /** True ONLY for clearly labeled mock payment records (never represents real payment). */
+  isMock: boolean;
+  idempotencyKey: string;
+  processedEventIds: string[];
+  failureReason?: string;
+  createdAt: IsoDateString;
+  updatedAt: IsoDateString;
+}
+
+export interface OrderWithReservations extends Order {
+  reservationIds: EntityId[];
+  idempotencyKey: string;
+  couponCode?: string;
+}
+
+export type ShipmentStatus =
+  | 'pending'
+  | 'label_created'
+  | 'in_transit'
+  | 'out_for_delivery'
+  | 'delivered'
+  | 'cancelled';
+
+export interface ShipmentRecord {
+  id: EntityId;
+  orderId: EntityId;
+  orderNumber: string;
+  provider: 'mock' | 'shiprocket' | 'delhivery' | 'manual';
+  trackingNumber?: string;
+  status: ShipmentStatus;
+  isMock: boolean;
+  estimatedDeliveryAt?: IsoDateString;
+  createdAt: IsoDateString;
+  updatedAt: IsoDateString;
+}

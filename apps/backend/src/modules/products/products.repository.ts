@@ -35,6 +35,7 @@ export interface ProductRepository {
     id: string,
     patch: Partial<Omit<ProductEntity, 'id' | 'createdAt' | 'updatedAt'>>,
   ): Promise<ProductEntity | null>;
+  deleteById?(id: string): Promise<boolean>;
 }
 
 function mapProductDoc(doc: {
@@ -170,5 +171,11 @@ export const mongooseProductRepository: ProductRepository = {
       { new: true, runValidators: true },
     ).lean();
     return doc ? mapProductDoc(doc) : null;
+  },
+
+  async deleteById(id) {
+    if (!Types.ObjectId.isValid(id)) return false;
+    const res = await ProductModel.deleteOne({ _id: id });
+    return res.deletedCount === 1;
   },
 };

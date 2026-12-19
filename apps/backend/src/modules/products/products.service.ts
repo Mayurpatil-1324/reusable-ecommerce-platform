@@ -10,6 +10,7 @@ import type {
 import { buildAttributeSchema } from '@platform/validation';
 import { AppError } from '../../errors/app-error.js';
 import type { CategoryRepository } from '../categories/categories.repository.js';
+import type { InventoryRepository } from '../inventory/inventory.repository.js';
 import type { ProductEntity, ProductListFilter, ProductRepository } from './products.repository.js';
 
 export type PublicProductDTO = Omit<ProductEntity, 'variants'> & {
@@ -29,6 +30,7 @@ export interface ProductServiceDeps {
   productsRepo: ProductRepository;
   categoriesRepo: CategoryRepository;
   storeConfig: Pick<StoreConfig, 'attributeDefinitions'>;
+  inventoryRepo?: Pick<InventoryRepository, 'findBySku' | 'ensureSku'>;
 }
 
 export function createProductService(deps: ProductServiceDeps) {
@@ -70,6 +72,26 @@ export function createProductService(deps: ProductServiceDeps) {
       if (owner && owner.id !== excludeProductId) {
         throw AppError.conflict(`SKU "${sku}" is already assigned to another product`);
       }
+
+      if (deps.inventoryRepo && !excludeProductId) {
+        const existingInv = await deps.inventoryRepo.findBySku(sku);
+        if (existingInv) {
+          throw AppError.conflict(`SKU "${sku}" already has an inventory record`);
+        }
+      }
+    }
+  }
+
+  async function initializeSkuInventories(product: ProductEntity) {
+    if (!deps.inventoryRepo) return;
+
+    const skuEntries = [
+      { sku: product.sku, productId: product.id },
+      ...product.variants.map((v) => ({ sku: v.sku, productId: product.id, variantId: v.id })),
+    ];
+
+    for (const entry of skuEntries) {
+      await deps.inventoryRepo.ensureSku(entry);
     }
   }
 
@@ -137,11 +159,23 @@ export function createProductService(deps: ProductServiceDeps) {
 
       await assertUniqueSkus([input.sku, ...input.variants.map((v) => v.sku)]);
 
-      return deps.productsRepo.create({
+      const created = await deps.productsRepo.create({
         ...input,
         slug: input.slug.toLowerCase(),
         categorySlug: category.slug,
       });
+
+      try {
+        await initializeSkuInventories(created);
+      } catch (err) {
+        // Prevent orphaned product without initialized SKU inventory records
+        if (deps.productsRepo.deleteById) {
+          await deps.productsRepo.deleteById(created.id).catch(() => {});
+        }
+        throw err;
+      }
+
+      return created;
     },
 
     async updateProduct(
@@ -192,6 +226,12 @@ export function createProductService(deps: ProductServiceDeps) {
       if (!updated) {
         throw AppError.notFound(`Product "${id}" not found`);
       }
+
+      // Only ensure missing inventory records for newly added SKUs — never reset existing balances
+      if (deps.inventoryRepo) {
+        await initializeSkuInventories(updated);
+      }
+
       return updated;
     },
 
