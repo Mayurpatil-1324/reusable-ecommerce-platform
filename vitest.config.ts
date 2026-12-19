@@ -10,6 +10,7 @@ export default defineConfig({
     include: [
       'packages/**/*.test.{ts,tsx}',
       'apps/backend/**/*.test.ts',
+      'apps/admin/**/*.test.{ts,tsx}',
       'tests/**/*.test.{ts,tsx}',
     ],
     css: {

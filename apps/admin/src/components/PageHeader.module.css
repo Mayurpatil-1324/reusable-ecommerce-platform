@@ -1,0 +1,26 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--platform-space-md, 1rem);
+  margin-bottom: var(--platform-space-lg, 1.5rem);
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--platform-color-text, #1c1917);
+}
+
+.subtitle {
+  margin-top: 0.25rem;
+  color: var(--platform-color-text-muted, #6b625a);
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--platform-space-sm, 0.5rem);
+}

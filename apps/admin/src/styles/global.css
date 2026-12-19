@@ -1,0 +1,66 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--platform-color-bg, #faf8f5);
+  color: var(--platform-color-text, #1c1917);
+  font-family: var(--platform-font-sans, Inter, system-ui, -apple-system, sans-serif);
+  font-size: var(--platform-font-size-base, 16px);
+  line-height: var(--platform-line-height-base, 1.5);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--platform-font-display, Georgia, serif);
+  line-height: var(--platform-line-height-heading, 1.2);
+}
+
+p {
+  margin: 0;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--platform-color-border, #e5ddd3);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--platform-color-text-muted, #6b625a);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--platform-color-surface-muted, #f3efea);
+}

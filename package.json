@@ -15,8 +15,8 @@
     "npm": ">=10.0.0"
   },
   "scripts": {
-    "build": "tsc -b && node scripts/copy-ui-css.mjs",
-    "typecheck": "tsc -b --pretty false",
+    "build": "tsc -b && node scripts/copy-ui-css.mjs && npm.cmd run build -w @platform/admin",
+    "typecheck": "tsc -b --pretty false && npm.cmd run typecheck -w @platform/admin",
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:config": "node scripts/validate-store-config.mjs store-configs/cosmetics/store.config.json",

@@ -3,5 +3,25 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Separate React + Vite Admin Dashboard application (Phase 6)."
+  "description": "Separate React + Vite Admin Dashboard application.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@platform/api-client": "0.1.0",
+    "@platform/ecommerce-core": "0.1.0",
+    "@platform/shared-types": "0.1.0",
+    "@platform/theme-engine": "0.1.0",
+    "@platform/ui": "0.1.0",
+    "@platform/validation": "0.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
 }

@@ -1,0 +1,163 @@
+.loginScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--platform-space-md, 1rem);
+  background-color: var(--platform-color-bg, #faf8f5);
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 420px;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--platform-space-md, 1rem);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--platform-color-text-muted, #6b625a);
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--platform-space-md, 1rem);
+  margin-bottom: var(--platform-space-lg, 1.5rem);
+}
+
+.kpiLabel {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--platform-color-text-muted, #6b625a);
+}
+
+.kpiValue {
+  font-family: var(--platform-font-display, Georgia, serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--platform-space-md, 1rem);
+  margin-bottom: var(--platform-space-lg, 1.5rem);
+}
+
+.sectionTitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: var(--platform-space-md, 1rem);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--platform-space-md, 1rem);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--platform-space-md, 1rem);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--platform-space-sm, 0.5rem);
+  align-items: center;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--platform-space-sm, 0.5rem);
+  align-items: flex-end;
+  margin-bottom: var(--platform-space-md, 1rem);
+}
+
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.selectLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.select,
+.textarea {
+  padding: 0.62rem 0.75rem;
+  font-family: var(--platform-font-sans, Inter, system-ui, sans-serif);
+  font-size: 0.92rem;
+  color: var(--platform-color-text, #1c1917);
+  background-color: var(--platform-color-surface, #ffffff);
+  border: 1px solid var(--platform-color-border, #e5ddd3);
+  border-radius: var(--platform-input-radius, 4px);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+}
+
+.link {
+  color: var(--platform-color-text, #1c1917);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kvList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--platform-space-md, 1rem);
+  margin: 0;
+}
+
+.kvItem dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--platform-color-text-muted, #6b625a);
+}
+
+.kvItem dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.treeList {
+  list-style: none;
+  padding-left: 1.1rem;
+  margin: 0.35rem 0 0;
+  border-left: 1px solid var(--platform-color-border, #e5ddd3);
+}
+
+.treeRoot {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.muted {
+  color: var(--platform-color-text-muted, #6b625a);
+  font-size: 0.88rem;
+}
