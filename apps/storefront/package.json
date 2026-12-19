@@ -1,0 +1,7 @@
+{
+  "name": "@platform/storefront",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Customer-facing React + Vite storefront application (Phase 7)."
+}

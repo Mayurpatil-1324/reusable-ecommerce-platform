@@ -1,0 +1,17 @@
+.container {
+  width: 100%;
+  max-width: var(--platform-space-container, 1280px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--platform-space-md, 1rem);
+  padding-right: var(--platform-space-md, 1rem);
+  box-sizing: border-box;
+}
+
+.narrow {
+  max-width: 768px;
+}
+
+.wide {
+  max-width: 1440px;
+}

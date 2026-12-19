@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared-types" },
+    { "path": "./packages/validation" },
+    { "path": "./packages/theme-engine" },
+    { "path": "./packages/page-builder" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/product-engine" },
+    { "path": "./packages/ecommerce-core" },
+    { "path": "./packages/api-client" },
+    { "path": "./apps/backend" }
+  ]
+}

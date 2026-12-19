@@ -1,0 +1,24 @@
+{
+  "name": "@platform/ecommerce-core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Core commerce domain rules: cart math, discounts, inventory, order lifecycle, feature flags.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@platform/shared-types": "0.1.0",
+    "@platform/validation": "0.1.0",
+    "@platform/product-engine": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

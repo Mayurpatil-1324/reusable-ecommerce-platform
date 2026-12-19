@@ -1,0 +1,35 @@
+.card {
+  background-color: var(--platform-color-surface, #ffffff);
+  color: var(--platform-color-text, #111827);
+  border-radius: var(--platform-card-radius, 6px);
+  box-sizing: border-box;
+}
+
+.bordered {
+  border: var(--platform-border-width, 1px) solid var(--platform-color-border, #e4e4e7);
+}
+
+.elevated {
+  border: var(--platform-border-width, 1px) solid var(--platform-color-border, #e4e4e7);
+  box-shadow: var(--platform-shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.06));
+}
+
+.muted {
+  background-color: var(--platform-color-surface-muted, #f4f4f5);
+}
+
+.padNone {
+  padding: 0;
+}
+
+.padSm {
+  padding: var(--platform-space-sm, 0.5rem);
+}
+
+.padMd {
+  padding: var(--platform-space-md, 1rem);
+}
+
+.padLg {
+  padding: var(--platform-space-lg, 1.5rem);
+}

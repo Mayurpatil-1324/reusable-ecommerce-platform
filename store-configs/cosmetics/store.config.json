@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "storeId": "cosmetics-001",
+  "storeName": "Maison Aurelia Botanique",
+  "businessType": "cosmetics",
+  "branding": {
+    "tagline": "Modern botanical luxury for everyday rituals",
+    "logo": {
+      "url": "/assets/brand/logo-light.svg",
+      "alt": "Maison Aurelia Botanique logo"
+    },
+    "logoDark": {
+      "url": "/assets/brand/logo-dark.svg",
+      "alt": "Maison Aurelia Botanique dark logo"
+    },
+    "faviconUrl": "/assets/brand/favicon.svg"
+  },
+  "theme": {
+    "preset": "luxury",
+    "tokens": {
+      "colors": {
+        "primary": "#1C1917",
+        "accent": "#B4936B",
+        "background": "#FAF8F5"
+      },
+      "components": {
+        "buttonRadius": "2px"
+      }
+    }
+  },
+  "currency": "INR",
+  "locale": "en-IN",
+  "supportedLocales": ["en-IN", "en-US"],
+  "navigation": {
+    "header": [
+      { "label": "Shop All", "href": "/shop" },
+      { "label": "Skin Care", "href": "/categories/skin-care" },
+      { "label": "Face Care", "href": "/categories/face-care" },
+      { "label": "Hair Care", "href": "/categories/hair-care" },
+      { "label": "Body Care", "href": "/categories/body-care" },
+      { "label": "Makeup", "href": "/categories/makeup" },
+      { "label": "Beauty Essentials", "href": "/categories/beauty-essentials" }
+    ],
+    "footer": [
+      {
+        "heading": "Shop",
+        "links": [
+          { "label": "Skin Care", "href": "/categories/skin-care" },
+          { "label": "Hair Care", "href": "/categories/hair-care" },
+          { "label": "Makeup", "href": "/categories/makeup" },
+          { "label": "Beauty Essentials", "href": "/categories/beauty-essentials" }
+        ]
+      },
+      {
+        "heading": "Support",
+        "links": [
+          { "label": "Contact Us", "href": "/contact" },
+          { "label": "FAQ", "href": "/faq" },
+          { "label": "Shipping Policy", "href": "/policies/shipping" },
+          { "label": "Returns & Refunds", "href": "/policies/returns" }
+        ]
+      },
+      {
+        "heading": "Legal",
+        "links": [
+          { "label": "Privacy Policy", "href": "/policies/privacy" },
+          { "label": "Terms of Service", "href": "/policies/terms" },
+          { "label": "Cancellation Policy", "href": "/policies/cancellation" }
+        ]
+      }
+    ]
+  },
+  "homepageSections": [
+    {
+      "id": "home-hero",
+      "type": "hero-banner",
+      "visible": true,
+      "order": 0,
+      "variant": "split",
+      "content": {
+        "eyebrow": "Refined Daily Rituals",
+        "heading": "Thoughtfully Formulated Luxury Cosmetics",
+        "body": "Explore curated skin, hair, body, and makeup essentials tailored to your routine.",
+        "image": {
+          "url": "/assets/home/hero-ritual.jpg",
+          "alt": "Minimalist glass cosmetic bottles arranged on warm stone"
+        },
+        "primaryCta": { "label": "Shop Collection", "href": "/shop" },
+        "secondaryCta": { "label": "Explore Skin Care", "href": "/categories/skin-care" }
+      }
+    },
+    {
+      "id": "home-categories",
+      "type": "category-grid",
+      "visible": true,
+      "order": 1,
+      "variant": "grid",
+      "title": "Shop by Category",
+      "subtitle": "Six core collections designed for every step of your beauty routine.",
+      "content": {
+        "categorySlugs": [
+          "hair-care",
+          "face-care",
+          "skin-care",
+          "body-care",
+          "makeup",
+          "beauty-essentials"
+        ],
+        "columns": 3
+      }
+    },
+    {
+      "id": "home-featured",
+      "type": "featured-products",
+      "visible": true,
+      "order": 2,
+      "variant": "grid",
+      "title": "Featured Essentials",
+      "content": {
+        "maxItems": 8,
+        "viewAllCta": { "label": "View All Products", "href": "/shop" }
+      }
+    },
+    {
+      "id": "home-best-sellers",
+      "type": "best-sellers",
+      "visible": true,
+      "order": 3,
+      "variant": "carousel",
+      "title": "Community Favorites",
+      "content": {
+        "maxItems": 8,
+        "viewAllCta": { "label": "Shop Best Sellers", "href": "/shop?sort=rating-desc" }
+      }
+    },
+    {
+      "id": "home-editorial",
+      "type": "editorial",
+      "visible": true,
+      "order": 4,
+      "variant": "split",
+      "title": "Transparency in Every Formula",
+      "content": {
+        "eyebrow": "Our Philosophy",
+        "paragraphs": [
+          "Every product detail, usage note, and ingredient declaration is sourced strictly from verified catalog records entered by the store team.",
+          "Beauty guidance tools are designed for cosmetic routine planning only and never replace professional dermatological advice."
+        ],
+        "image": {
+          "url": "/assets/home/editorial-studio.jpg",
+          "alt": "Calm cosmetic formulation studio aesthetic"
+        },
+        "cta": { "label": "About Our Brand", "href": "/about" }
+      }
+    },
+    {
+      "id": "home-newsletter",
+      "type": "newsletter",
+      "visible": true,
+      "order": 5,
+      "variant": "centered",
+      "title": "Join the Private List",
+      "subtitle": "Receive seasonal launches and routine notes.",
+      "content": {
+        "placeholder": "Enter your email address",
+        "buttonLabel": "Subscribe",
+        "disclaimer": "Unsubscribe anytime. See our Privacy Policy for details."
+      }
+    }
+  ],
+  "productDisplay": {
+    "productsPerPage": 12,
+    "showRatings": true,
+    "showDiscountBadge": true,
+    "showQuickAdd": true,
+    "showStockIndicator": true,
+    "defaultSort": "featured"
+  },
+  "categories": [
+    {
+      "slug": "hair-care",
+      "name": "Hair Care",
+      "description": "Cleansers, conditioners, masks, and scalp care essentials.",
+      "visible": true,
+      "order": 0,
+      "attributeKeys": ["hairType", "concerns", "ingredients", "benefits", "usageInstructions", "volume", "cautions"]
+    },
+    {
+      "slug": "face-care",
+      "name": "Face Care",
+      "description": "Daily cleansers, mists, and targeted facial essentials.",
+      "visible": true,
+      "order": 1,
+      "attributeKeys": ["skinType", "concerns", "ingredients", "benefits", "usageInstructions", "volume", "cautions"]
+    },
+    {
+      "slug": "skin-care",
+      "name": "Skin Care",
+      "description": "Serums, moisturizers, barrier care, and sun protection.",
+      "visible": true,
+      "order": 2,
+      "attributeKeys": ["skinType", "concerns", "ingredients", "benefits", "usageInstructions", "volume", "cautions"]
+    },
+    {
+      "slug": "body-care",
+      "name": "Body Care",
+      "description": "Body washes, lotions, scrubs, and nourishing oils.",
+      "visible": true,
+      "order": 3,
+      "attributeKeys": ["skinType", "ingredients", "benefits", "usageInstructions", "volume", "cautions"]
+    },
+    {
+      "slug": "makeup",
+      "name": "Makeup",
+      "description": "Color cosmetics crafted for effortless wear.",
+      "visible": true,
+      "order": 4,
+      "attributeKeys": ["shade", "skinType", "ingredients", "usageInstructions", "volume", "cautions"]
+    },
+    {
+      "slug": "beauty-essentials",
+      "name": "Beauty Essentials",
+      "description": "Tools, applicators, travel kits, and routine accessories.",
+      "visible": true,
+      "order": 5,
+      "attributeKeys": ["benefits", "usageInstructions", "cautions"]
+    }
+  ],
+  "attributeDefinitions": [
+    {
+      "key": "skinType",
+      "label": "Skin Type",
+      "type": "multiselect",
+      "filterable": true,
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "dry", "label": "Dry" },
+        { "value": "oily", "label": "Oily" },
+        { "value": "combination", "label": "Combination" },
+        { "value": "sensitive", "label": "Sensitive" }
+      ]
+    },
+    {
+      "key": "hairType",
+      "label": "Hair Type",
+      "type": "multiselect",
+      "filterable": true,
+      "options": [
+        { "value": "straight", "label": "Straight" },
+        { "value": "wavy", "label": "Wavy" },
+        { "value": "curly", "label": "Curly" },
+        { "value": "coily", "label": "Coily" },
+        { "value": "fine", "label": "Fine" },
+        { "value": "thick", "label": "Thick" }
+      ]
+    },
+    {
+      "key": "concerns",
+      "label": "Concerns",
+      "type": "multiselect",
+      "filterable": true,
+      "options": [
+        { "value": "dryness", "label": "Dryness" },
+        { "value": "dullness", "label": "Dullness" },
+        { "value": "uneven-texture", "label": "Uneven Texture" },
+        { "value": "sensitivity", "label": "Sensitivity" },
+        { "value": "frizz", "label": "Frizz" },
+        { "value": "scalp-buildup", "label": "Scalp Buildup" }
+      ]
+    },
+    {
+      "key": "ingredients",
+      "label": "Ingredients",
+      "type": "list",
+      "description": "Verified INCI/ingredient entries supplied by the catalog administrator."
+    },
+    {
+      "key": "benefits",
+      "label": "Benefits",
+      "type": "list",
+      "description": "Admin-verified cosmetic benefits (no medical claims)."
+    },
+    {
+      "key": "usageInstructions",
+      "label": "Usage Instructions",
+      "type": "textarea"
+    },
+    {
+      "key": "volume",
+      "label": "Volume / Net Weight",
+      "type": "text",
+      "variantAxis": true,
+      "filterable": false
+    },
+    {
+      "key": "shade",
+      "label": "Shade",
+      "type": "text",
+      "variantAxis": true,
+      "filterable": true
+    },
+    {
+      "key": "cautions",
+      "label": "Cautions",
+      "type": "textarea"
+    }
+  ],
+  "features": {
+    "wishlist": true,
+    "reviews": true,
+    "coupons": true,
+    "productComparison": true,
+    "recentlyViewed": true,
+    "backInStockAlerts": true,
+    "priceDropAlerts": true,
+    "loyalty": true,
+    "referrals": false,
+    "giftCards": false,
+    "newsletter": true,
+    "supportTickets": true,
+    "beautyAI": true,
+    "skinAnalysis": true,
+    "hairAnalysis": true,
+    "beautyRoutines": true,
+    "ingredientChecker": true,
+    "shadeFinder": true,
+    "virtualTryOn": false,
+    "sizeGuide": false,
+    "fitGuide": false,
+    "outfitRecommendations": false
+  },
+  "integrations": {
+    "paymentProviders": ["razorpay", "mock", "cod"],
+    "shippingProvider": "mock",
+    "mediaProvider": "cloudinary"
+  },
+  "seo": {
+    "title": "Maison Aurelia Botanique — Luxury Cosmetics & Skincare",
+    "description": "Curated luxury cosmetics across hair care, face care, skin care, body care, makeup, and beauty essentials.",
+    "keywords": ["luxury cosmetics", "skin care", "face care", "hair care", "body care", "makeup"]
+  },
+  "contact": {
+    "email": "concierge@example-cosmetics.invalid",
+    "phone": "+91-00000-00000",
+    "supportHours": "Mon–Sat, 10:00 AM – 6:00 PM IST"
+  },
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/example-cosmetics",
+      "label": "Instagram"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@example-cosmetics",
+      "label": "YouTube"
+    }
+  ]
+}
