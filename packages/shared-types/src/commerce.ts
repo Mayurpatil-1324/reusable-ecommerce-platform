@@ -75,13 +75,55 @@ export interface InventoryRecord {
   updatedAt: IsoDateString;
 }
 
+export interface InventorySummary {
+  sku: string;
+  productId: EntityId;
+  variantId?: EntityId;
+  onHand: number;
+  reserved: number;
+  available: number;
+  lowStockThreshold: number;
+  isLowStock: boolean;
+  updatedAt: IsoDateString;
+}
+
+export type InventoryMovementType =
+  | 'initial_stock'
+  | 'restock'
+  | 'manual_adjustment'
+  | 'order_reservation'
+  | 'reservation_release'
+  | 'order_deduction'
+  | 'return_restock'
+  | 'damage_writeoff';
+
+export interface InventoryMovementRecord {
+  id: EntityId;
+  sku: string;
+  productId: EntityId;
+  variantId?: EntityId;
+  type: InventoryMovementType;
+  deltaOnHand: number;
+  deltaReserved: number;
+  balanceOnHand: number;
+  balanceReserved: number;
+  reason: string;
+  referenceId?: string;
+  actorUserId?: EntityId;
+  createdAt: IsoDateString;
+}
+
 export interface InventoryReservation {
   id: EntityId;
   orderId: EntityId;
   sku: string;
   quantity: number;
   expiresAt: IsoDateString;
-  status: 'active' | 'committed' | 'released';
+  status: 'active' | 'committed' | 'released' | 'expired';
+  reason?: string;
+  actorUserId?: EntityId;
+  releasedAt?: IsoDateString;
+  committedAt?: IsoDateString;
 }
 
 export type OrderStatus =

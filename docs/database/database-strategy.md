@@ -50,3 +50,15 @@ Moving from separate per-client databases to a shared multi-tenant cluster is **
 - Separate databases give strong physical isolation today.
 - A future SaaS move would require either: (a) a pooled multi-DB connection manager retaining DB-per-tenant (recommended for enterprise isolation), or (b) a planned ETL adding a required `tenantId` discriminator to every collection and compound index.
 - Either path requires strict tenant scoping enforced at the repository/middleware layer and automated cross-tenant leakage tests.
+
+## 7. Phase 4 Implemented Models & Indexes
+
+| Model | Collection | Key Indexes | Notes |
+| --- | --- | --- | --- |
+| `Category` | `categories` | `slug` (unique), `parentId`, `active`, `{ active: 1, parentId: 1, order: 1 }` | Parent-child hierarchy; cycle prevention in service layer |
+| `Product` | `products` | `slug` (unique), `sku` (unique), `variants.sku` (unique + sparse), `{ publicationStatus: 1, status: 1, categorySlug: 1, 'basePrice.amountMinor': 1 }`, `{ publicationStatus: 1, status: 1, createdAt: -1 }`, `tags`, text index (`name`, `description`, `tags`, `brandName`) | Single generic product collection across all business types |
+| `Inventory` | `inventories` | `sku` (unique), `productId`, `{ onHand: 1, reserved: 1, lowStockThreshold: 1 }` | Atomic `$expr` updates prevent negative available stock |
+| `InventoryMovement` | `inventory_movements` | `sku`, `productId`, `referenceId`, `{ sku: 1, createdAt: -1 }` | Immutable audit trail for every stock mutation |
+| `StockReservation` | `stock_reservations` | `{ sku: 1, status: 1, expiresAt: 1 }`, `{ orderId: 1, status: 1 }` | Supports safe expiry sweeps without permanent stock lock |
+
+*(Multi-document transactions spanning orders, payments, reservations, and movement logs require a MongoDB replica set in staging/production and Phase 5 checkout testing.)*

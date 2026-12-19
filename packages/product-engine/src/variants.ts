@@ -80,3 +80,33 @@ export function getPriceRange(product: Pick<Product, 'basePrice' | 'discountPerc
     max: { amountMinor: Math.max(...amounts), currency },
   };
 }
+
+export function validateVariantCombinations(
+  variants: readonly Pick<ProductVariant, 'sku' | 'optionValues'>[],
+): { valid: boolean; errors: string[] } {
+  const errors: string[] = [];
+  const seenSkus = new Set<string>();
+  const seenCombos = new Map<string, string>();
+
+  for (const variant of variants) {
+    if (seenSkus.has(variant.sku)) {
+      errors.push(`Duplicate variant SKU "${variant.sku}"`);
+    }
+    seenSkus.add(variant.sku);
+
+    const entries = Object.entries(variant.optionValues).sort(([a], [b]) => a.localeCompare(b));
+    if (entries.length > 0) {
+      const signature = entries.map(([k, v]) => `${k}=${v.toLowerCase()}`).join('|');
+      const existingSku = seenCombos.get(signature);
+      if (existingSku) {
+        errors.push(
+          `Duplicate variant option combination (${signature}) shared by SKUs "${existingSku}" and "${variant.sku}"`,
+        );
+      } else {
+        seenCombos.set(signature, variant.sku);
+      }
+    }
+  }
+
+  return { valid: errors.length === 0, errors };
+}
